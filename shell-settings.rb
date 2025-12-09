@@ -137,9 +137,17 @@ class ShellSettings < Formula
 
       shell = "zsh"
 
+      # Performance: Async operations (required by some plugins)
+      [plugins.zsh-async]
+      github = "mafredri/zsh-async"
+
       # Performance: Load this first to defer other plugins
       [plugins.zsh-defer]
       github = "romkatv/zsh-defer"
+
+      # Performance: Lazy load heavy plugins to speed up startup
+      [plugins.zsh-lazy-load]
+      github = "unixorn/zsh-lazyload"
 
       # Theme: Fast and beautiful prompt
       [plugins.powerlevel10k]
