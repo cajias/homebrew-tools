@@ -1,190 +1,176 @@
-# homebrew-tools
+```
+ ██╗  ██╗  ██████╗  ███╗   ███╗ ███████╗ ██████╗  ██████╗  ███████╗ ██╗    ██╗
+ ██║  ██║ ██╔═══██╗ ████╗ ████║ ██╔════╝ ██╔══██╗ ██╔══██╗ ██╔════╝ ██║    ██║
+ ███████║ ██║   ██║ ██╔████╔██║ █████╗   ██████╔╝ ██████╔╝ █████╗   ██║ █╗ ██║
+ ██╔══██║ ██║   ██║ ██║╚██╔╝██║ ██╔══╝   ██╔══██╗ ██╔══██╗ ██╔══╝   ██║███╗██║
+ ██║  ██║ ╚██████╔╝ ██║ ╚═╝ ██║ ███████╗ ██████╔╝ ██║  ██║ ███████╗ ╚███╔███╔╝
+ ╚═╝  ╚═╝  ╚═════╝  ╚═╝     ╚═╝ ╚══════╝ ╚═════╝  ╚═╝  ╚═╝ ╚══════╝  ╚══╝╚══╝
 
-[![Test Homebrew Formulae](https://github.com/cajias/homebrew-tools/actions/workflows/test.yml/badge.svg)](https://github.com/cajias/homebrew-tools/actions/workflows/test.yml)
+              ████████╗  ██████╗   ██████╗  ██╗      ███████╗
+              ╚══██╔══╝ ██╔═══██╗ ██╔═══██╗ ██║      ██╔════╝
+                 ██║    ██║   ██║ ██║   ██║ ██║      ███████╗
+                 ██║    ██║   ██║ ██║   ██║ ██║      ╚════██║
+                 ██║    ╚██████╔╝ ╚██████╔╝ ███████╗ ███████║
+                 ╚═╝     ╚═════╝   ╚═════╝  ╚══════╝ ╚══════╝
+```
 
-This repository contains Homebrew formulae for my personal tools and configurations.
+<p align="center">
+  <strong>A personal Homebrew tap — install my shell config and CLI tools with one <code>brew install</code>.</strong>
+</p>
 
-## Available Formulae
+<p align="center">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/cajias/homebrew-tools"></a>
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/cajias/homebrew-tools">
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/cajias/homebrew-tools">
+  <img alt="Ruby" src="https://img.shields.io/badge/Ruby-formulae-CC342D?logo=ruby&logoColor=white">
+  <img alt="Homebrew" src="https://img.shields.io/badge/Homebrew-tap-FBB040?logo=homebrew&logoColor=white">
+</p>
 
-### dotfiles
+A [Homebrew](https://brew.sh) tap that packages a handful of personal tools and
+a curated ZSH configuration as installable formulae. Tap it once, then pull down
+exactly the pieces you want — a dual-plugin-manager shell setup, two FFmpeg-backed
+audio utilities, and a GitLab CLI fork with SSO cookie auth — all kept current by
+automated release workflows.
 
-My personal ZSH configuration with **dual plugin manager support**:
+## ✨ Features
 
-**Default: zi/zinit** (fast, feature-rich, zsh-based)
-**Alternative: Sheldon** (blazing fast, Rust-based, simple)
+- **Four formulae, one tap** — `dotfiles`, `extract-audio`, `v2a`, and `glab`,
+  installable individually via `brew install cajias/homebrew-tools/<name>`.
+- **`dotfiles`** — a ZSH configuration with **dual plugin-manager support**
+  (zi/zinit by default, Sheldon as a Rust-based alternative), shipping syntax
+  highlighting, autosuggestions, history substring search, modern-CLI aliases
+  (`eza`, `bat`, `zoxide`, `fzf`, `atuin`, `direnv`), and a weekly background
+  `brew update` helper.
+- **`extract-audio` & `v2a`** — Python + FFmpeg utilities (installed into isolated
+  virtualenvs) for extracting and converting audio from media files.
+- **`glab`** — a fork of the GitLab CLI adding cookie-based authentication for
+  IdP/SSO (Midway) flows, prebuilt for macOS and Linux on both Intel and ARM.
+- **Guided installer** — an interactive `install.sh` that taps the repo, lets you
+  pick formulae, optionally installs popular modern CLI tools, and wires up your
+  `~/.zshrc`.
+- **Automated releases** — GitHub Actions workflows recompute SHA256 checksums and
+  bump the `dotfiles` and `glab` formulae automatically when upstream releases ship.
+- **CI-grade local checks** — a `test.sh` harness validates Ruby/shell/Makefile
+  syntax, Homebrew audits, documentation, and file permissions.
 
-Features:
-- Syntax highlighting
-- Auto-suggestions
-- Git integration
-- SSH agent setup
-- NVM for Node.js
-- direnv support
-- Easy switching between plugin managers
-- Weekly brew auto-update script
+## 📦 Installation
 
-### extract-audio
+### Quick install (recommended)
 
-A utility to extract audio from video files, with support for various formats.
-
-## Installation
-
-### Quick Install (Recommended)
-
-Run the one-line installer:
+The interactive installer taps the repo and walks you through `dotfiles`,
+`extract-audio`, `v2a`, and optional modern CLI tools:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/cajias/homebrew-tools/main/install.sh | bash
 ```
 
-This interactive script will:
-- Check prerequisites (Homebrew)
-- Tap the repository
-- Let you choose which tools to install
-- Optionally install modern CLI tools (zoxide, eza, bat, fzf, atuin, etc.)
-- Help you configure your shell (zi or Sheldon)
-
-### Manual Installation
+### Manual install
 
 ```bash
 # Tap the repository
 brew tap cajias/homebrew-tools
 
-# Install the shell settings (default: zi-based)
+# ZSH configuration (zi-based by default)
 brew install cajias/homebrew-tools/dotfiles
 
-# Optional: Install Sheldon if you want to try the alternative configuration
-brew install sheldon
-
-# Install the audio extraction utility
+# Audio extraction utility
 brew install cajias/homebrew-tools/extract-audio
 
-# Install the video to audio converter
+# Video-to-audio converter
 brew install cajias/homebrew-tools/v2a
+
+# GitLab CLI fork with SSO cookie auth
+brew install cajias/homebrew-tools/glab
 ```
 
-### Using dotfiles
+## 🚀 Usage
 
-After installation, you'll have two configuration options:
+### dotfiles
 
-**Option 1: zi/zinit (default)**
+After installing, source the init script from your `~/.zshrc`.
+
 ```bash
-# Add to your ~/.zshrc:
+# Option 1 — zi/zinit (default)
 source $(brew --prefix)/opt/dotfiles/init.zsh
-```
 
-**Option 2: Sheldon (alternative)**
-```bash
-# 1. Install Sheldon (if not already installed)
-brew install sheldon
-
-# 2. Copy the example Sheldon config
+# Option 2 — Sheldon (alternative)
 mkdir -p ~/.config/sheldon
 cp $(brew --prefix)/share/dotfiles/plugins.toml ~/.config/sheldon/
-
-# 3. Add to your ~/.zshrc:
 source $(brew --prefix)/share/dotfiles/init-sheldon.zsh
 ```
 
-**Switching between configurations:**
-Simply edit your `~/.zshrc` and change which init file you source, then run `source ~/.zshrc` to reload.
+Switch between managers by changing which init file you source, then reload with
+`source ~/.zshrc`.
 
-## Troubleshooting
-
-### Sheldon: Tests Running on Shell Initialization
-
-If you see test output when starting a new shell (e.g., "Test: it should delete a single plugin"), this is caused by accidentally loading test files from Oh My Zsh.
-
-**Problem:**
-```toml
-# DON'T DO THIS - loads the entire lib directory including tests!
-[plugins.ohmyzsh-lib]
-github = "ohmyzsh/ohmyzsh"
-dir = "lib"
-```
-
-**Solution:**
-Only load specific lib files you need:
-```toml
-# Load only specific lib files (excludes tests)
-[plugins.ohmyzsh-completion]
-github = "ohmyzsh/ohmyzsh"
-use = ["lib/completion.zsh"]
-
-[plugins.ohmyzsh-directories]
-github = "ohmyzsh/ohmyzsh"
-use = ["lib/directories.zsh"]
-
-[plugins.ohmyzsh-history]
-github = "ohmyzsh/ohmyzsh"
-use = ["lib/history.zsh"]
-```
-
-See the example `plugins.toml` at `$(brew --prefix)/share/dotfiles/plugins.toml` for the recommended configuration.
-
-## Development
-
-For formula development and testing:
+### extract-audio / v2a
 
 ```bash
-# Clone this repository
-git clone https://github.com/cajias/homebrew-tools.git
-cd homebrew-tools
+extract_audio --help
+v2a --help
+```
 
-# Point brew to your local tap
-brew tap cajias/homebrew-tools file:///$(pwd)
+### glab
 
-# Test install locally
+```bash
+# Authenticate against an SSO-protected GitLab using a cookie file
+glab auth login --hostname code.aws.dev --token "$GITLAB_PAT" --cookie-file ~/.midway/cookie
+
+# Then use glab normally
+GITLAB_HOST=code.aws.dev glab api projects
+```
+
+## 🗂️ Project Structure
+
+```
+homebrew-tools/
+├── dotfiles.rb              # Formula: ZSH config (zi default + Sheldon option)
+├── extract-audio.rb         # Formula: audio-extraction utility (Python + FFmpeg)
+├── v2a.rb                   # Formula: video-to-audio converter (Python + FFmpeg)
+├── glab.rb                  # Formula: GitLab CLI fork with SSO cookie auth
+├── install.sh               # Interactive installer / shell-config bootstrapper
+├── test.sh                  # Local CI-equivalent test harness
+├── Makefile                 # Dev targets: test, lint, help, install-help
+├── LICENSE                  # MIT
+└── .github/workflows/
+    ├── update-dotfiles.yml  # Auto-bumps the dotfiles formula on upstream release
+    └── update-glab.yml      # Auto-bumps the glab formula on upstream release
+```
+
+## 🛠️ Development
+
+This repo is a Homebrew tap: formulae live as Ruby files at the repository root,
+the layout Homebrew expects.
+
+```bash
+# Run the full local test suite (mirrors CI checks)
+./test.sh
+# or
+make test
+
+# Audit all formulae with brew
+make lint
+
+# Show all available make targets
+make help
+```
+
+`test.sh` validates Ruby formula syntax, shell-script syntax, Makefile targets,
+Homebrew audits (when `brew` is available), documentation completeness, and file
+permissions.
+
+To iterate on a formula against your local checkout:
+
+```bash
+brew tap cajias/homebrew-tools "file://$(pwd)"
 brew install --verbose cajias/homebrew-tools/dotfiles
 ```
 
-### Testing
+## 🤝 Contributing
 
-Run the test suite locally:
+Issues and pull requests are welcome. Please run `./test.sh` before opening a PR
+and keep formula changes consistent with Homebrew's
+[formula cookbook](https://docs.brew.sh/Formula-Cookbook).
 
-```bash
-# Run all tests (same as CI)
-./test.sh
-```
+## 📄 License
 
-The test suite validates:
-- ✓ Ruby syntax for all formulae
-- ✓ Shell script syntax (bash)
-- ✓ Makefile targets
-- ✓ Homebrew integration (if brew is installed)
-- ✓ Documentation completeness
-- ✓ File permissions
-- ✓ Git configuration
-
-**CI/CD:** Tests run automatically on every push and pull request via GitHub Actions on both Ubuntu and macOS.
-
-### Available Make Targets
-
-```bash
-make help                    # Show available targets
-make install-help            # Show installation instructions
-make dev-test               # Show local testing instructions
-make lint                   # Lint all formula files
-make clean                  # Clean up temporary files
-```
-
-## Creating a New Release
-
-Releases are managed via the automated GitHub Actions workflow (`.github/workflows/update-dotfiles.yml`).
-
-### Release Process
-
-1. **Manually trigger the workflow** from GitHub Actions tab:
-   - Go to Actions → Update dotfiles formula
-   - Click "Run workflow"
-   - Provide the release tag (e.g., `v20250309.abc1234`)
-   - Provide the version string (e.g., `20250309.abc1234`)
-
-2. **Or trigger via `repository_dispatch`** from another repository:
-   - The workflow automatically updates the formula when new releases are published
-
-The workflow will:
-1. Download the release tarball from the specified tag
-2. Calculate the SHA256 hash
-3. Update the formula with the new version, URL, and SHA256
-4. Commit and push the changes automatically
+Released under the [MIT License](LICENSE).
