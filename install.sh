@@ -143,135 +143,12 @@ install_modern_tools() {
     fi
 }
 
-# Setup shell configuration
-setup_shell_config() {
-    print_header "Shell Configuration Setup"
-
-    local shell_settings_installed=false
-    brew list "$TAP_REPO/dotfiles" &>/dev/null && shell_settings_installed=true
-
-    if ! $shell_settings_installed; then
-        print_warning "dotfiles not installed, skipping configuration"
-        return
-    fi
-
-    echo "Choose your zsh plugin manager:"
-    echo ""
-    echo "  1) zi/zinit (default) - Feature-rich, powerful"
-    echo "  2) Sheldon - Fast, Rust-based, simple"
-    echo "  3) Skip configuration"
-    echo ""
-
-    read -p "Enter choice [1-3]: " -r choice
-
-    case $choice in
-        1)
-            setup_zi_config
-            ;;
-        2)
-            setup_sheldon_config
-            ;;
-        *)
-            print_info "Skipped shell configuration"
-            ;;
-    esac
-}
-
-# Setup zi configuration
-setup_zi_config() {
-    local init_file="$(brew --prefix)/opt/dotfiles/init.zsh"
-    local zshrc="$HOME/.zshrc"
-
-    echo ""
-    print_info "zi/zinit configuration:"
-    echo ""
-    echo "Add this to your ~/.zshrc:"
-    echo "  source $init_file"
-    echo ""
-
-    if [ -f "$zshrc" ]; then
-        if ask_yes_no "Automatically add to ~/.zshrc?" "y"; then
-            if grep -q "source.*dotfiles" "$zshrc"; then
-                print_info "Already configured in ~/.zshrc"
-            else
-                echo "" >> "$zshrc"
-                echo "# Shell settings from $TAP_REPO" >> "$zshrc"
-                echo "source $init_file" >> "$zshrc"
-                print_success "Added to ~/.zshrc"
-                print_info "Run 'source ~/.zshrc' to apply changes"
-            fi
-        fi
-    else
-        echo "source $init_file" > "$zshrc"
-        print_success "Created ~/.zshrc with dotfiles"
-    fi
-}
-
-# Setup Sheldon configuration
-setup_sheldon_config() {
-    echo ""
-
-    # Check if Sheldon is installed
-    if ! command -v sheldon &> /dev/null; then
-        if ask_yes_no "Sheldon not found. Install it?" "y"; then
-            brew install sheldon
-        else
-            print_error "Sheldon required for this configuration"
-            return
-        fi
-    fi
-
-    print_success "Sheldon is installed"
-
-    # Copy plugins.toml
-    local sheldon_dir="$HOME/.config/sheldon"
-    local plugins_toml="$sheldon_dir/plugins.toml"
-    local example_config="$(brew --prefix)/share/dotfiles/plugins.toml"
-
-    mkdir -p "$sheldon_dir"
-
-    if [ -f "$plugins_toml" ]; then
-        if ask_yes_no "Sheldon config exists. Overwrite with optimized version?" "n"; then
-            cp "$example_config" "$plugins_toml"
-            print_success "Updated $plugins_toml"
-        else
-            print_info "Kept existing Sheldon configuration"
-        fi
-    else
-        cp "$example_config" "$plugins_toml"
-        print_success "Created $plugins_toml"
-    fi
-
-    # Update .zshrc
-    local init_file="$(brew --prefix)/share/dotfiles/init-sheldon.zsh"
-    local zshrc="$HOME/.zshrc"
-
-    echo ""
-    if [ -f "$zshrc" ]; then
-        if ask_yes_no "Add Sheldon configuration to ~/.zshrc?" "y"; then
-            if grep -q "source.*dotfiles" "$zshrc"; then
-                print_info "Shell settings already in ~/.zshrc (you may need to update the path)"
-            else
-                echo "" >> "$zshrc"
-                echo "# Shell settings from $TAP_REPO (Sheldon)" >> "$zshrc"
-                echo "source $init_file" >> "$zshrc"
-                print_success "Added to ~/.zshrc"
-                print_info "Run 'source ~/.zshrc' to apply changes"
-            fi
-        fi
-    else
-        echo "source $init_file" > "$zshrc"
-        print_success "Created ~/.zshrc with Sheldon configuration"
-    fi
-}
-
 # Main installation flow
 main() {
     clear
     print_header "🍺 $TAP_REPO Installer"
 
     echo "This script will help you install and configure:"
-    echo "  • dotfiles - ZSH configuration with dual plugin manager support"
     echo "  • extract-audio  - Audio extraction utility"
     echo "  • v2a            - Video to audio converter"
     echo "  • Modern CLI tools (optional)"
@@ -291,38 +168,15 @@ main() {
     # Install formulae
     print_header "Installing Formulae"
 
-    install_formula "dotfiles" "ZSH configuration with plugin managers"
-    shell_settings_installed=$?
-
     install_formula "extract-audio" "Extract audio from video files"
     install_formula "v2a" "Video to audio converter"
 
     # Install modern tools
     install_modern_tools
 
-    # Setup shell if dotfiles was installed
-    if [ $shell_settings_installed -eq 0 ]; then
-        setup_shell_config
-    fi
-
     # Final summary
     print_header "🎉 Installation Complete!"
 
-    echo "Next steps:"
-    echo ""
-
-    if [ $shell_settings_installed -eq 0 ]; then
-        echo "  1. Restart your terminal or run: source ~/.zshrc"
-        echo "  2. Enjoy your enhanced shell experience!"
-        echo ""
-        echo "For more information:"
-        echo "  • View installed files: brew list $TAP_REPO/dotfiles"
-        echo "  • See configuration: brew info $TAP_REPO/dotfiles"
-    else
-        echo "  • Install dotfiles: brew install $TAP_REPO/dotfiles"
-    fi
-
-    echo ""
     echo "Documentation: https://github.com/$GITHUB_USER/$TAP_NAME"
     echo ""
 }
