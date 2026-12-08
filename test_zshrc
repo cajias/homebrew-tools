@@ -1,0 +1,8 @@
+# Start message
+echo "Shell starting..."
+
+# Run our weekly update script
+brew-weekly-update &
+
+# End message
+echo "Shell ready"
